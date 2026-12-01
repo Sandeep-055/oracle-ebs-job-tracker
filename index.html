@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle EBS India Job Tracker</title>
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--ink:#17233b;--dim:#5b6a80;--line:#cfdac9;--ok:#17704f;--okbg:#d9eee4;--warn:#8f5300;--warnbg:#fff0cf;--bad:#a32a22;--badbg:#fbe1de;--btn:#17233b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a17;--card:#142320;--ink:#e8efe9;--dim:#a2b3a9;--line:#2b4238;--ok:#6fd0a1;--okbg:#17362a;--warn:#f2b45a;--warnbg:#3a2b10;--bad:#ff8f86;--badbg:#3d1a17;--btn:#6fd0a1}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{background:#17233b;color:#f6f8f4;padding:14px 16px}header h1{margin:0;font-size:1.3rem}header small{color:#cfd8e6}
+main{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+.bar{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+input,select{width:100%;padding:9px 10px;border:1.5px solid var(--dim);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;min-height:42px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:.92rem}label.chk input{width:auto;min-height:0}
+.job{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0}
+.job summary{cursor:pointer;list-style:none;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:10px}
+.job summary::-webkit-details-marker{display:none}
+.t{font-weight:700}.s{color:var(--dim);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.chip{font-size:.76rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.chip.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.score{text-align:right}.score b{font-size:1.5rem;color:var(--ok);display:block;line-height:1}.score small{color:var(--dim);font-size:.72rem}
+.body{padding:0 14px 14px;display:grid;gap:12px}
+.desc{white-space:pre-wrap;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.92rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;padding:8px 14px;border-radius:6px;border:2px solid var(--btn);text-decoration:none;font-weight:600;color:var(--bg);background:var(--btn)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--dim)}
+.box{border-radius:6px;padding:10px 12px;margin:10px 0}.err{background:var(--badbg);color:var(--bad)}.info{background:var(--warnbg);color:var(--warn)}
+h2{font-size:1.05rem;margin:26px 0 6px}.portals{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.portals a{display:block;border:1.5px solid var(--ink);border-radius:6px;padding:9px 12px;text-decoration:none;color:var(--ink);font-weight:700}.portals small{display:block;font-weight:400;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><h1>Oracle EBS India Job Tracker</h1><small id="stamp">Loading…</small></header>
+<main>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search title, company, skill…" aria-label="Search">
+    <select id="days" aria-label="Posted within"><option value="1">Last 1 day</option><option value="2">Last 2 days</option><option value="3" selected>Last 3 days</option></select>
+    <select id="src" aria-label="Source"><option value="">All sources</option></select>
+    <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="match">Best resume match</option></select>
+    <label class="chk"><input id="hyd" type="checkbox"> Hyderabad / Telangana only</label>
+  </div>
+  <div id="msg"></div>
+  <div id="count" class="s"></div>
+  <div id="list"></div>
+
+  <h2>Search the big portals directly (filtered to last 3 days)</h2>
+  <p class="s">These sites forbid automated scraping, so the links open their own search with the date filter already applied.</p>
+  <div class="portals" id="portals"></div>
+
+  <h2>Scan status</h2>
+  <div id="status"></div>
+</main>
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safe = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } };
+const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+let JOBS = [], STATUS = null;
+
+const KW = 'Oracle EBS SCM functional';
+const PORTALS = [
+  ['LinkedIn', 'Posted past 3 days', 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(KW) + '&location=India&f_TPR=r259200&sortBy=DD'],
+  ['LinkedIn · Hyderabad', 'Posted past 3 days', 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(KW) + '&location=Hyderabad&f_TPR=r259200&sortBy=DD'],
+  ['Naukri', 'Posted in last 3 days', 'https://www.naukri.com/oracle-ebs-scm-functional-jobs?k=oracle%20ebs%20scm%20functional&jobAge=3'],
+  ['Naukri · Hyderabad', 'Posted in last 3 days', 'https://www.naukri.com/oracle-ebs-scm-functional-jobs-in-hyderabad-secunderabad?k=oracle%20ebs%20scm%20functional&jobAge=3'],
+  ['Indeed India', 'Last 3 days', 'https://in.indeed.com/jobs?q=' + encodeURIComponent(KW) + '&l=India&fromage=3&sort=date'],
+  ['foundit (Monster)', 'Fresh last 3 days', 'https://www.foundit.in/srp/results?query=' + encodeURIComponent(KW) + '&jobFreshness=3'],
+  ['Glassdoor India', 'Last 3 days', 'https://www.glassdoor.co.in/Job/jobs.htm?sc.keyword=' + encodeURIComponent(KW) + '&fromAge=3'],
+  ['Google Jobs', 'Past 3 days', 'https://www.google.com/search?q=' + encodeURIComponent(KW + ' jobs India') + '&ibp=htl;jobs#htivrt=jobs&htichips=date_posted:3days'],
+  ['Oracle Careers', 'Official', 'https://careers.oracle.com/jobs/#en/sites/jobsearch/requisitions?keyword=EBS&location=India'],
+];
+$('#portals').innerHTML = PORTALS.map(([n, d, u]) => `<a href="${safe(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}<small>${esc(d)}</small></a>`).join('');
+
+function card(j) {
+  const links = (j.apply_links || [{ label: 'Apply', url: j.apply_url, kind: 1 }]);
+  const kindTxt = ['Company site', 'Job portal', 'Aggregator'];
+  const btns = links.map((l, i) => `<a class="btn ${i ? 'ghost' : ''}" href="${safe(l.url)}" target="_blank" rel="noopener noreferrer">Apply on ${esc(l.label)}${i === 0 ? ' ↗' : ''} <small>(${kindTxt[l.kind] || ''})</small></a>`).join('');
+  const exp = /not stated/i.test(j.experience) ? `<span class="chip warn">Experience: not stated</span>` : `<span class="chip ok">Exp: ${esc(j.experience)}</span>`;
+  const age = j.age_days === 0 ? 'Today' : j.age_days === 1 ? 'Yesterday' : j.age_days + ' days ago';
+  return `<details class="job"><summary><div><span class="t">${esc(j.title)}</span><div class="s">${esc(j.company)} · ${esc(j.location)}</div>
+    <div class="s">Posted ${esc(fmt(j.posted_date))} (${age}) · via ${esc((j.sources || []).join(', '))}</div>
+    <div class="chips">${exp}${(j.skills || []).slice(0, 8).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div></div>
+    <div class="score"><b>${j.match_score}</b><small>resume match</small></div></summary>
+    <div class="body"><div class="acts">${btns}</div><div class="desc">${esc(j.description || 'Open the application link for the full description.')}</div></div></details>`;
+}
+
+function render() {
+  const q = $('#q').value.toLowerCase().trim(), days = +$('#days').value, src = $('#src').value, hyd = $('#hyd').checked;
+  let rows = JOBS.filter((j) => j.age_days <= days
+    && (!src || (j.sources || []).includes(src))
+    && (!hyd || /hyderabad|secunderabad|telangana/i.test(j.location))
+    && (!q || (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.description).toLowerCase().includes(q)));
+  rows.sort($('#sort').value === 'match' ? (a, b) => b.match_score - a.match_score : (a, b) => b.posted_date.localeCompare(a.posted_date) || b.match_score - a.match_score);
+  $('#count').textContent = rows.length + ' of ' + JOBS.length + ' jobs shown';
+  $('#list').innerHTML = rows.map(card).join('') || '<div class="box info">No jobs match right now. Use the portal links below, or loosen the filters.</div>';
+}
+
+async function load() {
+  try {
+    const r = await fetch('data/jobs.json?v=' + Date.now()); if (!r.ok) throw new Error('HTTP ' + r.status);
+    JOBS = await r.json();
+  } catch (e) {
+    $('#msg').innerHTML = `<div class="box err">Could not load data/jobs.json (${esc(e.message)}). Run the GitHub Action once and check Settings → Pages → Source = GitHub Actions.</div>`;
+  }
+  try {
+    const r = await fetch('data/status.json?v=' + Date.now()); if (r.ok) STATUS = await r.json();
+  } catch (e) { /* status is optional */ }
+  const srcs = [...new Set(JOBS.flatMap((j) => j.sources || []))].sort();
+  $('#src').insertAdjacentHTML('beforeend', srcs.map((s) => `<option>${esc(s)}</option>`).join(''));
+  if (STATUS) {
+    $('#stamp').textContent = 'Last scan: ' + new Date(STATUS.generated_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) + ' IST · window ' + STATUS.window_days + ' days';
+    const ok = STATUS.sources.some((s) => s.state === 'ok');
+    if (!ok) $('#msg').innerHTML = '<div class="box info">No job source is set up yet. Add the API keys as GitHub Secrets (see README) — until then only the portal links below work.</div>';
+    const lab = { ok: '✅ answered', not_configured: '⚪ not set up', error: '❌ failed' };
+    $('#status').innerHTML = '<table><tr><th>Source</th><th>State</th><th>Jobs</th><th>Note</th></tr>' + STATUS.sources.map((s) =>
+      `<tr><td>${esc(s.source)}</td><td>${lab[s.state] || esc(s.state)}</td><td>${s.count}</td><td>${esc(s.message)}</td></tr>`).join('') + '</table>' +
+      '<p class="s">Filtered out: ' + esc(Object.entries(STATUS.filtered_out || {}).map(([k, v]) => k.replace(/_/g, ' ') + ' ' + v).join(', ') || 'nothing') + '</p>';
+  } else $('#stamp').textContent = 'No scan has run yet';
+  render();
+}
+['q', 'days', 'src', 'sort', 'hyd'].forEach((id) => $('#' + id).addEventListener(id === 'q' ? 'input' : 'change', render));
+load();
+</script>
+</body>
+</html>
