@@ -1,0 +1,38 @@
+{
+  "scan_date": "2026-12-01",
+  "lookback_days": 3,
+  "cutoff_date": "2026-11-29",
+  "job_count": 0,
+  "sources": [
+    {
+      "source": "Adzuna",
+      "status": "ok",
+      "matched_jobs": 0
+    },
+    {
+      "source": "JSearch",
+      "status": "ok",
+      "matched_jobs": 0
+    },
+    {
+      "source": "DuckDuckGo",
+      "status": "ok",
+      "matched_jobs": 0
+    },
+    {
+      "source": "Greenhouse/Lever",
+      "status": "ok",
+      "matched_jobs": 0
+    },
+    {
+      "source": "Google CSE",
+      "status": "ok",
+      "matched_jobs": 0
+    }
+  ],
+  "configured_api_keys": {
+    "adzuna": false,
+    "jsearch": false,
+    "google_cse": false
+  }
+}
