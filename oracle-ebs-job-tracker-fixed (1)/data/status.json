@@ -1,0 +1,51 @@
+{
+ "generated_at": "2026-12-01T22:20:13.209259+05:30",
+ "window_days": 3,
+ "max_min_experience": 3.0,
+ "total_jobs": 0,
+ "sources": [
+  {
+   "source": "Adzuna India",
+   "state": "not_configured",
+   "count": 0,
+   "message": "API key not set"
+  },
+  {
+   "source": "JSearch (LinkedIn/Naukri/Indeed/Glassdoor)",
+   "state": "not_configured",
+   "count": 0,
+   "message": "API key not set"
+  },
+  {
+   "source": "Jooble",
+   "state": "not_configured",
+   "count": 0,
+   "message": "API key not set"
+  },
+  {
+   "source": "Greenhouse boards",
+   "state": "not_configured",
+   "count": 0,
+   "message": "nothing listed in config/sources.json"
+  },
+  {
+   "source": "Lever boards",
+   "state": "not_configured",
+   "count": 0,
+   "message": "nothing listed in config/sources.json"
+  },
+  {
+   "source": "Workday career sites",
+   "state": "not_configured",
+   "count": 0,
+   "message": "nothing listed in config/sources.json"
+  },
+  {
+   "source": "Company job pages (JSON-LD)",
+   "state": "not_configured",
+   "count": 0,
+   "message": "nothing listed in config/sources.json"
+  }
+ ],
+ "filtered_out": {}
+}
