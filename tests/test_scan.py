@@ -64,9 +64,10 @@ class T(unittest.TestCase):
         job = {'job_title': 'Oracle EBS SCM Functional Consultant', 'employer_name': 'Acme', 'job_city': 'Hyderabad', 'job_country': 'IN',
                'job_description': EBS, 'job_posted_at_datetime_utc': D(1) + 'T00:00:00.000Z', 'job_publisher': 'LinkedIn',
                'apply_options': [{'publisher': 'LinkedIn', 'apply_link': 'https://in.linkedin.com/jobs/view/1'}, {'publisher': 'Acme Careers', 'apply_link': 'https://acme.com/c/1'}]}
-        with mock.patch.object(s, 'http', return_value=Resp({'data': [job]})):
+        with mock.patch.object(s, 'http', return_value=Resp({'data': [job]})) as mocked_http:
             rows = s.merge(s.jsearch())
         self.assertEqual(rows[0]['apply_url'], 'https://acme.com/c/1')
+        self.assertEqual(mocked_http.call_count, 1)  # one RapidAPI request per scan
 
     def test_greenhouse_and_lever_mock(self):
         gh = {'jobs': [{'title': 'Oracle EBS Functional Consultant', 'location': {'name': 'Bengaluru, India'}, 'absolute_url': 'https://boards.greenhouse.io/a/jobs/1',
@@ -77,6 +78,13 @@ class T(unittest.TestCase):
                'createdAt': int((s.NOW - timedelta(days=1)).timestamp() * 1000), 'descriptionPlain': EBS}]
         with mock.patch.object(s, 'http', return_value=Resp(lv)):
             self.assertEqual(len(s.lever({'lever': [{'name': 'A', 'company': 'a'}]})), 1)
+
+    def test_unknown_experience_is_retained(self):
+        r = s.build('Oracle EBS SCM Functional Consultant', 'Acme', 'Pune, India',
+                    'Oracle EBS SCM functional support for inventory and purchasing.',
+                    [('Careers', 'https://acme.com/jobs/1')], D(0), 'Careers')
+        self.assertIsNotNone(r)
+        self.assertFalse(r['exp_known'])
 
     def test_error_message_has_no_key(self):
         with mock.patch('requests.request', return_value=mock.Mock(status_code=403)):
