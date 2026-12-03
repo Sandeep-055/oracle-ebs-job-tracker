@@ -50,7 +50,7 @@ jobs:
           JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
           JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
           DAYS: "3"          # posted within the last 3 days
-          MAX_EXP: "3"       # skip jobs asking MORE than this minimum experience (you have 1+ yr)
+          MAX_EXP: "2"       # skip jobs asking MORE than this minimum experience (you have 1+ yr)
         run: python scripts/scan_jobs.py
 
       - name: Save results to the repository
