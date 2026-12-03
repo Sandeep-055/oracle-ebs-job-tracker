@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-03T15:46:33.429134+05:30",
+ "generated_at": "2026-12-03T15:47:08.350196+05:30",
  "window_days": 3,
  "max_min_experience": 2.0,
- "total_jobs": 3,
+ "total_jobs": 1,
  "sources": [
   {
    "source": "Adzuna India",
    "state": "ok",
-   "count": 6,
+   "count": 4,
    "message": ""
   },
   {
    "source": "JSearch (LinkedIn/Naukri/Indeed/Glassdoor)",
    "state": "error",
    "count": 0,
-   "message": "all JSearch requests failed (check JSEARCH_API_KEY / quota)"
+   "message": "all JSearch requests failed: HTTP 429 (check JSEARCH_API_KEY / quota)"
   },
   {
    "source": "Jooble",
@@ -48,6 +48,6 @@
   }
  ],
  "filtered_out": {
-  "senior_title": 3
+  "not_oracle_scm": 5
  }
 }

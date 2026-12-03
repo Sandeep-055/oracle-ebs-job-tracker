@@ -6,6 +6,7 @@
   "posted_date": "2026-12-03",
   "age_days": 0,
   "experience": "Not stated in listing",
+  "exp_known": false,
   "sources": [
    "Adzuna"
   ],
@@ -36,51 +37,5 @@
    }
   ],
   "id": "c33afc54fbdd5e95"
- },
- {
-  "title": "Oracle EBS Service Contracts Techno Functional Consultant",
-  "company": "dotSolved System Inc.",
-  "location": "Ekkaduthangal, Chennai",
-  "posted_date": "2026-12-03",
-  "age_days": 0,
-  "experience": "Not stated in listing",
-  "sources": [
-   "Adzuna"
-  ],
-  "description": "Position: Oracle EBS Service Contracts Techno Functional Consultant Location: Chennai - Onsite/Hybrid/Remote Shift Timing: 3.00AM - 12.00PM PST (US Pacific Time) About the role: We are looking for an experienced Oracle EBS Service Contracts Consultant with strong functional and technical expertise in Oracle Service Contracts (OKS/OKC), Oracle Financials, and Oracle EBS R12.2. The ideal candidate should have a strong understanding of Service Contracts lifecycle management, including contract set…",
-  "skills": [],
-  "match_score": 42,
-  "apply_url": "https://www.adzuna.in/details/5986637635?utm_medium=api&utm_source=4ae3bef2",
-  "apply_links": [
-   {
-    "label": "Adzuna",
-    "url": "https://www.adzuna.in/details/5986637635?utm_medium=api&utm_source=4ae3bef2",
-    "kind": 2
-   }
-  ],
-  "id": "0bf24b711793633e"
- },
- {
-  "title": "Oracle Ebs Hr/Payroll Techno_Functional Consultant",
-  "company": "Zensar Technologies",
-  "location": "India",
-  "posted_date": "2026-12-03",
-  "age_days": 0,
-  "experience": "Not stated in listing",
-  "sources": [
-   "Adzuna"
-  ],
-  "description": "Description Zensar Technologies Limited is expanding its support track for Oracle E‑Business Suite HR and Payroll modules. The consultant will act as a bridge between business users and technical teams, ensuring high‑availability, performance, and continuous improvement of payroll and HR processes. This role requires deep functional knowledge, strong technical acumen, and the ability to troubleshoot and enhance existing configurations in a fast‑paced environment. Responsibilities Provide 2nd/3r…",
-  "skills": [],
-  "match_score": 42,
-  "apply_url": "https://www.adzuna.in/details/5986463427?utm_medium=api&utm_source=4ae3bef2",
-  "apply_links": [
-   {
-    "label": "Adzuna",
-    "url": "https://www.adzuna.in/details/5986463427?utm_medium=api&utm_source=4ae3bef2",
-    "kind": 2
-   }
-  ],
-  "id": "f061091ee371610f"
  }
 ]
