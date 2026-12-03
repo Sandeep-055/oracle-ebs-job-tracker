@@ -1,0 +1,11 @@
+{
+  "_help": "Add company career sites here. Leave a list empty if unused. Remove no keys.",
+  "_greenhouse_example": {"name": "Company", "token": "the-part-after-boards.greenhouse.io/"},
+  "_lever_example": {"name": "Company", "company": "the-part-after-jobs.lever.co/"},
+  "_workday_example": {"name": "Company", "host": "company.wd1.myworkdayjobs.com", "tenant": "company", "site": "External", "search": "Oracle EBS"},
+  "_pages_example": "https://company.com/careers/job/12345  (any page that carries schema.org JobPosting data)",
+  "greenhouse": [],
+  "lever": [],
+  "workday": [],
+  "pages": []
+}
