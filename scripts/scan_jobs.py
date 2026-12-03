@@ -23,7 +23,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
 TODAY = NOW.date()
 DAYS = int(os.getenv('DAYS', '3'))            # "posted in last N days"
-MAX_EXP = float(os.getenv('MAX_EXP', '3'))    # drop jobs whose MINIMUM experience is above this
+MAX_EXP = float(os.getenv('MAX_EXP', '2'))    # drop jobs whose MINIMUM experience is above this
 CUTOFF = TODAY - timedelta(days=DAYS)
 UA = 'Mozilla/5.0 (compatible; EBSJobTracker/3.0; personal job search)'
 DROPS = collections.Counter()
@@ -37,11 +37,11 @@ FOREIGN = re.compile(r'\b(united states|usa|u\.s\.|united kingdom|uk|canada|aust
                      r'germany|netherlands|ireland|philippines|malaysia|south africa|new zealand|japan|hong kong)\b', re.I)
 FUNC_TERMS = ['scm', 'supply chain', 'purchasing', 'inventory', 'order management', 'sourcing', 'iprocurement', 'procurement',
               'p2p', 's2p', 'o2c', 'shipping', 'receiving', 'rma', 'ebtax', 'gst', 'tds', 'payables', 'receivables',
-              'general ledger', 'finance', 'financials', 'functional']
+              'accounts payable', 'accounts receivable', 'general ledger']
 RESUME_SKILLS = ['p2p', 's2p', 'o2c', 'purchasing', 'inventory', 'order management', 'oracle sourcing', 'sourcing', 'iprocurement',
                  'gst', 'tds', 'ebtax', 'ame', '3-way match', 'autoinvoice', 'receiving', 'rma', 'shipping', 'payables',
                  'receivables', 'general ledger', 'production support', 'sql', 'uat', 'sit', 'sla', 'br100']
-BAD_TITLE = re.compile(r'\b(senior|sr\.?|lead|manager|architect|principal|director|head|vp|dba|administrator|admin|trainer)\b', re.I)
+BAD_TITLE = re.compile(r'\b(senior|sr\.?|lead|manager|architect|principal|director|head|vp|dba|administrator|admin|trainer|payroll|hcm|hrms|hr)\b', re.I)
 TECH_TITLE = re.compile(r'\b(developer|technical|pl/?sql|oaf|forms|reports|integration|programmer)\b', re.I)
 PORTALS = {'linkedin.com': 'LinkedIn', 'naukri.com': 'Naukri', 'indeed.com': 'Indeed', 'glassdoor.': 'Glassdoor',
            'foundit.in': 'foundit', 'monsterindia.com': 'foundit', 'shine.com': 'Shine', 'timesjobs.com': 'TimesJobs',
@@ -175,13 +175,13 @@ def build(title, company, location, desc, links, posted, source, trusted_india=F
     score += 10 if lo is not None and lo <= 2 else 0
     score += 5 if re.search(r'functional|support|associate|junior|analyst', title.lower()) else 0
     return {'title': title, 'company': company or 'Company not stated', 'location': location or 'India',
-            'posted_date': d.isoformat(), 'age_days': age, 'experience': exp_label or 'Not stated in listing',
+            'posted_date': d.isoformat(), 'age_days': age, 'experience': exp_label or 'Not stated in listing', 'exp_known': lo is not None,
             'sources': [source], 'links': links, 'description': desc[:6000], 'skills': skills, 'match_score': min(100, score)}
 
 
 # ───────────── sources (each returns list of records, raises on total failure) ─────────────
 def adzuna():
-    app_id, key = os.getenv('ADZUNA_APP_ID'), os.getenv('ADZUNA_APP_KEY')
+    app_id, key = (os.getenv('ADZUNA_APP_ID') or '').strip(), (os.getenv('ADZUNA_APP_KEY') or '').strip()
     if not app_id or not key: return None
     out, errs, tries = [], 0, 0
     # Only 1 query x 1 page = 1 API call per run, to stay inside the 25 free test calls.
@@ -204,9 +204,9 @@ def adzuna():
 
 
 def jsearch():
-    key = os.getenv('JSEARCH_API_KEY')
+    key = (os.getenv('JSEARCH_API_KEY') or '').strip()
     if not key: return None
-    out, errs = [], 0
+    out, errs, why = [], 0, ''
     queries = ['Oracle EBS SCM functional consultant in India', 'Oracle EBS purchasing order management inventory in India',
                'Oracle Apps R12 functional support in Hyderabad']
     for q in queries:
@@ -215,7 +215,7 @@ def jsearch():
                      params={'query': q, 'num_pages': '1', 'country': 'in', 'date_posted': '3days'})
             data = r.json().get('data', [])
             jobs = data.get('jobs', []) if isinstance(data, dict) else data      # JSearch v5 returns {data: {jobs: [...], cursor}}
-        except (RuntimeError, ValueError): errs += 1; continue
+        except (RuntimeError, ValueError) as e: errs += 1; why = str(e) or type(e).__name__; continue
         for j in jobs:
             links = []
             for o in j.get('apply_options') or []:
@@ -228,12 +228,12 @@ def jsearch():
                         j.get('job_posted_at_datetime_utc') or j.get('job_posted_at_timestamp'), j.get('job_publisher') or 'JSearch',
                         trusted_india=(j.get('job_country') == 'IN'), exp_hint=req.get('required_experience_text', '') if isinstance(req, dict) else '')
             if rec: out.append(rec)
-    if errs == len(queries): raise RuntimeError('all JSearch requests failed (check JSEARCH_API_KEY / quota)')
+    if errs == len(queries): raise RuntimeError(f'all JSearch requests failed: {why} (check JSEARCH_API_KEY / quota)')
     return out
 
 
 def jooble():
-    key = os.getenv('JOOBLE_API_KEY')
+    key = (os.getenv('JOOBLE_API_KEY') or '').strip()
     if not key: return None
     out, errs = [], 0
     qs = ['Oracle EBS SCM functional', 'Oracle EBS purchasing order management', 'Oracle apps R12 functional support']
@@ -340,7 +340,7 @@ def merge(records):
         m['skills'] = sorted(set(m['skills']) | set(r['skills']))
         if len(r['description']) > len(m['description']): m['description'] = r['description']
         if r['posted_date'] > m['posted_date']: m['posted_date'], m['age_days'] = r['posted_date'], r['age_days']
-        if m['experience'].startswith('Not stated') and not r['experience'].startswith('Not stated'): m['experience'] = r['experience']
+        if not m['exp_known'] and r['exp_known']: m['experience'], m['exp_known'] = r['experience'], True
         if m['company'] == 'Company not stated': m['company'] = r['company']
         m['match_score'] = max(m['match_score'], r['match_score'])
     rows = []
