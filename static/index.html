@@ -40,6 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;
     <select id="src" aria-label="Source"><option value="">All sources</option></select>
     <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="match">Best resume match</option></select>
     <label class="chk"><input id="hyd" type="checkbox"> Hyderabad / Telangana only</label>
+    <label class="chk"><input id="unk" type="checkbox"> Also show jobs where experience is not stated</label>
   </div>
   <div id="msg"></div>
   <div id="count" class="s"></div>
@@ -88,13 +89,15 @@ function card(j) {
 }
 
 function render() {
-  const q = $('#q').value.toLowerCase().trim(), days = +$('#days').value, src = $('#src').value, hyd = $('#hyd').checked;
+  const q = $('#q').value.toLowerCase().trim(), days = +$('#days').value, src = $('#src').value, hyd = $('#hyd').checked, unk = $('#unk').checked;
+  const hiddenUnknown = JOBS.filter((j) => j.age_days <= days && !j.exp_known).length;
   let rows = JOBS.filter((j) => j.age_days <= days
+    && (unk || j.exp_known)
     && (!src || (j.sources || []).includes(src))
     && (!hyd || /hyderabad|secunderabad|telangana/i.test(j.location))
     && (!q || (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.description).toLowerCase().includes(q)));
   rows.sort($('#sort').value === 'match' ? (a, b) => b.match_score - a.match_score : (a, b) => b.posted_date.localeCompare(a.posted_date) || b.match_score - a.match_score);
-  $('#count').textContent = rows.length + ' of ' + JOBS.length + ' jobs shown';
+  $('#count').textContent = rows.length + ' of ' + JOBS.length + ' jobs shown (0–2 years)' + (!unk && hiddenUnknown ? ' · ' + hiddenUnknown + ' hidden because experience is not stated — tick the box above to see them' : '');
   $('#list').innerHTML = rows.map(card).join('') || '<div class="box info">No jobs match right now. Use the portal links below, or loosen the filters.</div>';
 }
 
@@ -121,7 +124,7 @@ async function load() {
   } else $('#stamp').textContent = 'No scan has run yet';
   render();
 }
-['q', 'days', 'src', 'sort', 'hyd'].forEach((id) => $('#' + id).addEventListener(id === 'q' ? 'input' : 'change', render));
+['q', 'days', 'src', 'sort', 'hyd', 'unk'].forEach((id) => $('#' + id).addEventListener(id === 'q' ? 'input' : 'change', render));
 load();
 </script>
 </body>
