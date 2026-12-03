@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-03T15:21:36.353416+05:30",
+ "generated_at": "2026-12-03T15:38:30.392661+05:30",
  "window_days": 3,
  "max_min_experience": 3.0,
- "total_jobs": 0,
+ "total_jobs": 3,
  "sources": [
   {
    "source": "Adzuna India",
-   "state": "not_configured",
-   "count": 0,
-   "message": "API key not set"
+   "state": "ok",
+   "count": 6,
+   "message": ""
   },
   {
    "source": "JSearch (LinkedIn/Naukri/Indeed/Glassdoor)",
-   "state": "not_configured",
+   "state": "error",
    "count": 0,
-   "message": "API key not set"
+   "message": "all JSearch requests failed (check JSEARCH_API_KEY / quota)"
   },
   {
    "source": "Jooble",
@@ -47,5 +47,7 @@
    "message": "nothing listed in config/sources.json"
   }
  ],
- "filtered_out": {}
+ "filtered_out": {
+  "senior_title": 3
+ }
 }
