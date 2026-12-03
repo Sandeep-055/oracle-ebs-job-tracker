@@ -3,7 +3,7 @@ name: Daily Oracle EBS Job Scan
 on:
   workflow_dispatch:            # Actions tab -> Run workflow
   schedule:
-    - cron: "30 0,12 * * *"     # 06:00 and 17:30 IST daily
+    - cron: "30 0,12 * * *"     # 06:00 and 18:00 IST daily
   push:                         # editing the site, scanner or config republishes immediately
     branches: [main]
     paths:
