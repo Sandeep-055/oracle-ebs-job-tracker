@@ -212,8 +212,9 @@ def jsearch():
     for q in queries:
         try:
             r = http('GET', 'https://jsearch.p.rapidapi.com/search', headers={'X-RapidAPI-Key': key, 'X-RapidAPI-Host': 'jsearch.p.rapidapi.com'},
-                     params={'query': q, 'page': '1', 'num_pages': '1', 'country': 'in', 'date_posted': '3days'})
-            jobs = r.json().get('data', [])
+                     params={'query': q, 'num_pages': '1', 'country': 'in', 'date_posted': '3days'})
+            data = r.json().get('data', [])
+            jobs = data.get('jobs', []) if isinstance(data, dict) else data      # JSearch v5 returns {data: {jobs: [...], cursor}}
         except (RuntimeError, ValueError): errs += 1; continue
         for j in jobs:
             links = []
