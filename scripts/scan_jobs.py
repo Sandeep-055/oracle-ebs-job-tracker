@@ -207,15 +207,18 @@ def jsearch():
     key = (os.getenv('JSEARCH_API_KEY') or '').strip()
     if not key: return None
     out, errs, why = [], 0, ''
-    queries = ['Oracle EBS SCM functional consultant in India', 'Oracle EBS purchasing order management inventory in India',
-               'Oracle Apps R12 functional support in Hyderabad']
+    # One broad request per scan. The old implementation made 3 requests per run;
+    # with two scheduled runs daily that could consume ~180 requests/month.
+    queries = ['Oracle EBS SCM functional consultant Oracle Apps R12 India']
     for q in queries:
         try:
             r = http('GET', 'https://jsearch.p.rapidapi.com/search', headers={'X-RapidAPI-Key': key, 'X-RapidAPI-Host': 'jsearch.p.rapidapi.com'},
-                     params={'query': q, 'num_pages': '1', 'country': 'in', 'date_posted': '3days'})
+                     params={'query': q, 'num_pages': '1', 'country': 'in', 'date_posted': '3days' if DAYS <= 3 else 'week' if DAYS <= 7 else 'month'})
             data = r.json().get('data', [])
-            jobs = data.get('jobs', []) if isinstance(data, dict) else data      # JSearch v5 returns {data: {jobs: [...], cursor}}
-        except (RuntimeError, ValueError) as e: errs += 1; why = str(e) or type(e).__name__; continue
+            jobs = data.get('jobs', []) if isinstance(data, dict) else data      # supports list and {jobs: [...]} response shapes
+        except (RuntimeError, ValueError) as e:
+            errs += 1; why = str(e) or type(e).__name__
+            continue
         for j in jobs:
             links = []
             for o in j.get('apply_options') or []:
@@ -228,7 +231,9 @@ def jsearch():
                         j.get('job_posted_at_datetime_utc') or j.get('job_posted_at_timestamp'), j.get('job_publisher') or 'JSearch',
                         trusted_india=(j.get('job_country') == 'IN'), exp_hint=req.get('required_experience_text', '') if isinstance(req, dict) else '')
             if rec: out.append(rec)
-    if errs == len(queries): raise RuntimeError(f'all JSearch requests failed: {why} (check JSEARCH_API_KEY / quota)')
+    if errs == len(queries):
+        hint = ' RapidAPI returned HTTP 429: check your monthly quota/rate limit and wait for reset if exhausted.' if '429' in why else ''
+        raise RuntimeError(f'all JSearch requests failed: {why}.{hint} (check JSEARCH_API_KEY / quota)')
     return out
 
 
