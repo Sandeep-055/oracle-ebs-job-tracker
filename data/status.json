@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T02:18:23.265670+05:30",
+ "generated_at": "2026-12-06T13:29:31.580760+05:30",
  "window_days": 3,
  "max_min_experience": 2.0,
  "total_jobs": 1,
@@ -7,7 +7,7 @@
   {
    "source": "Adzuna India",
    "state": "ok",
-   "count": 4,
+   "count": 3,
    "message": ""
   },
   {
@@ -48,7 +48,7 @@
   }
  ],
  "filtered_out": {
-  "not_oracle_scm": 10,
+  "not_oracle_scm": 9,
   "experience": 1
  }
 }
