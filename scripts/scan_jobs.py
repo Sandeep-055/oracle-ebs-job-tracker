@@ -22,7 +22,7 @@ CONFIG_FILE = os.path.join(ROOT, 'config', 'sources.json')
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
 TODAY = NOW.date()
-DAYS = int(os.getenv('DAYS', '30'))            # "posted in last N days"
+DAYS = int(os.getenv('DAYS', '3'))            # "posted in last N days"
 MAX_EXP = float(os.getenv('MAX_EXP', '2'))    # drop jobs whose MINIMUM experience is above this
 CUTOFF = TODAY - timedelta(days=DAYS)
 UA = 'Mozilla/5.0 (compatible; EBSJobTracker/3.0; personal job search)'
