@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T17:22:40.404160+05:30",
+ "generated_at": "2026-12-09T21:44:57.672638+05:30",
  "window_days": 3,
  "max_min_experience": 2.0,
  "total_jobs": 1,
@@ -14,7 +14,7 @@
    "source": "JSearch (LinkedIn/Naukri/Indeed/Glassdoor)",
    "state": "error",
    "count": 0,
-   "message": "all JSearch requests failed: HTTP 403. (check JSEARCH_API_KEY / quota)"
+   "message": "all JSearch requests failed: HTTP 403 - You are not subscribed to this API.. (check JSEARCH_API_KEY / quota)"
   },
   {
    "source": "Jooble",
@@ -48,7 +48,7 @@
   }
  ],
  "filtered_out": {
-  "not_oracle_scm": 7,
+  "not_oracle_scm": 8,
   "experience": 1
  }
 }
