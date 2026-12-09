@@ -91,6 +91,14 @@ def http(method, url, **kw):
             r = requests.request(method, url, headers=headers, timeout=25, **kw)
             if r.status_code < 400: return r
             last = f'HTTP {r.status_code}'          # message built by hand so API keys in URLs never leak into logs
+            try:                                    # add the service's own explanation, with any secret removed
+                note = str(r.json().get('message') or r.json().get('error') or '')[:150]
+            except (ValueError, AttributeError):
+                note = ''
+            for name in ('ADZUNA_APP_ID', 'ADZUNA_APP_KEY', 'JSEARCH_API_KEY', 'JOOBLE_API_KEY'):
+                secret = (os.getenv(name) or '').strip()
+                if secret: note = note.replace(secret, '***')
+            if note: last += f' - {note}'
             if r.status_code in (401, 403, 404, 429): break
         except requests.RequestException as e:
             last = type(e).__name__
