@@ -1,10 +1,84 @@
 [
  {
+  "title": "Oracle EBS Techo Functional Consultant",
+  "company": "Datavail Infotech",
+  "location": "Hyderabad, Telangana",
+  "posted_date": "2026-12-13",
+  "age_days": 0,
+  "experience": "Not stated in listing",
+  "exp_known": false,
+  "sources": [
+   "Adzuna"
+  ],
+  "description": "Description Job Title: Oracle EBS Techo Functional Consultant Experience: 8years Location: Hyderabad We are looking for a strong, hands-on Oracle EBS Techno-Functional Consultant with good technical expertise and functional knowledge across Oracle EBS Finance and Supply Chain modules. The candidate should have experience in application support, issue resolution, troubleshooting, and technical enhancements. The candidate is expected to work on BI publisher reports on Oracle Fusion cloud. Key ski…",
+  "skills": [],
+  "match_score": 54,
+  "apply_url": "https://www.adzuna.in/details/6001429468?utm_medium=api&utm_source=4ae3bef2",
+  "apply_links": [
+   {
+    "label": "Adzuna",
+    "url": "https://www.adzuna.in/details/6001429468?utm_medium=api&utm_source=4ae3bef2",
+    "kind": 2
+   }
+  ],
+  "id": "11c8208d935794a9"
+ },
+ {
+  "title": "ONTAMS - Functional Consultant – EBS Supply Chain Planning / VCP",
+  "company": "Zensar Technologies",
+  "location": "India",
+  "posted_date": "2026-12-13",
+  "age_days": 0,
+  "experience": "Not stated in listing",
+  "exp_known": false,
+  "sources": [
+   "Adzuna"
+  ],
+  "description": "Description Key Responsibilities Resolve L2 incidents in Oracle VCP: Advanced Supply Chain Planning (ASCP), MRP/MPS, Demand Planning / Demantra and Collaborative Planning where used. Monitor data collections (standard, targeted, continuous) and plan runs; troubleshoot collection failures, plan errors and data issues. Support planners with plan options, sourcing rules, assignment sets, item planning attributes and planner workbench actions (release of planned orders). Support the integration of …",
+  "skills": [
+   "sourcing"
+  ],
+  "match_score": 46,
+  "apply_url": "https://www.adzuna.in/details/6001444178?utm_medium=api&utm_source=4ae3bef2",
+  "apply_links": [
+   {
+    "label": "Adzuna",
+    "url": "https://www.adzuna.in/details/6001444178?utm_medium=api&utm_source=4ae3bef2",
+    "kind": 2
+   }
+  ],
+  "id": "821674b1bade9c31"
+ },
+ {
+  "title": "Oracle EBS SCM Functional Consultant",
+  "company": "Umanist Staffing LLC",
+  "location": "India",
+  "posted_date": "2026-12-13",
+  "age_days": 0,
+  "experience": "Not stated in listing",
+  "exp_known": false,
+  "sources": [
+   "Adzuna"
+  ],
+  "description": "Oracle EBS SCM Functional Consultant Location: Gurugram (GGN) Preferred candidates from Delhi NCR location as well. NOTICE PERIOD: ONLY IMMEDIATE JOINERS OR SERVING NOTICE CANDIDATES WILL BE REVIEWED. About the Role We are looking for an Oracle EBS SCM Functional Consultant to join our ERP team. You will work on implementing, configuring, supporting, and enhancing Oracle E-Business Suite Supply Chain modules, working closely with business users, technical teams, and stakeholders to deliver reli…",
+  "skills": [],
+  "match_score": 42,
+  "apply_url": "https://www.adzuna.in/details/6002066061?utm_medium=api&utm_source=4ae3bef2",
+  "apply_links": [
+   {
+    "label": "Adzuna",
+    "url": "https://www.adzuna.in/details/6002066061?utm_medium=api&utm_source=4ae3bef2",
+    "kind": 2
+   }
+  ],
+  "id": "c0589d099dace052"
+ },
+ {
   "title": "Oracle EBS Finance Techno Functional (GL, Fixed Assets, Oracle Projects)",
   "company": "dotSolved System Inc.",
   "location": "Ekkaduthangal, Chennai",
   "posted_date": "2026-12-12",
-  "age_days": 0,
+  "age_days": 1,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -30,7 +104,7 @@
   "company": "Johnson Controls",
   "location": "Bangalore, Karnataka",
   "posted_date": "2026-12-11",
-  "age_days": 1,
+  "age_days": 2,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -57,7 +131,7 @@
   "company": "Vrinda International",
   "location": "India",
   "posted_date": "2026-12-11",
-  "age_days": 1,
+  "age_days": 2,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -77,59 +151,5 @@
    }
   ],
   "id": "06dc94e8bbd17f2e"
- },
- {
-  "title": "Oracle EBS SCM Functional Consultant",
-  "company": "Umanist Staffing LLC",
-  "location": "India",
-  "posted_date": "2026-12-10",
-  "age_days": 2,
-  "experience": "Not stated in listing",
-  "exp_known": false,
-  "sources": [
-   "Adzuna"
-  ],
-  "description": "Oracle EBS SCM Functional Consultant Location: Gurugram (GGN) Preferred candidates from Delhi NCR location as well. NOTICE PERIOD: ONLY IMMEDIATE JOINERS OR SERVING NOTICE CANDIDATES WILL BE REVIEWED. About the Role We are looking for an Oracle EBS SCM Functional Consultant to join our ERP team. You will work on implementing, configuring, supporting, and enhancing Oracle E-Business Suite Supply Chain modules, working closely with business users, technical teams, and stakeholders to deliver reli…",
-  "skills": [],
-  "match_score": 42,
-  "apply_url": "https://www.adzuna.in/details/5996912928?utm_medium=api&utm_source=4ae3bef2",
-  "apply_links": [
-   {
-    "label": "Adzuna",
-    "url": "https://www.adzuna.in/details/5996912928?utm_medium=api&utm_source=4ae3bef2",
-    "kind": 2
-   }
-  ],
-  "id": "c0589d099dace052"
- },
- {
-  "title": "INTL Oracle EBS R12 Sourcing & Procurement Functional Consultant",
-  "company": "Insight Global",
-  "location": "Hyderabad, Telangana",
-  "posted_date": "2026-12-09",
-  "age_days": 3,
-  "experience": "Not stated in listing",
-  "exp_known": false,
-  "sources": [
-   "Adzuna"
-  ],
-  "description": "Job Description Seeking an experienced Oracle EBS R12 Functional Consultant to support a procurement transformation project involving Oracle Purchasing, Sourcing, iSupplier, iProcurement, raw material planning, Inventory, and Receiving. Responsibilities - Gather and analyse business requirements. - Conduct Fit-Gap analysis and prepare functional design documents. - Understand existing custom procurement and sourcing business processes, evaluate current customizations, and recommend scalable Ora…",
-  "skills": [
-   "purchasing",
-   "inventory",
-   "sourcing",
-   "iprocurement",
-   "receiving"
-  ],
-  "match_score": 74,
-  "apply_url": "https://www.adzuna.in/details/5995667192?utm_medium=api&utm_source=4ae3bef2",
-  "apply_links": [
-   {
-    "label": "Adzuna",
-    "url": "https://www.adzuna.in/details/5995667192?utm_medium=api&utm_source=4ae3bef2",
-    "kind": 2
-   }
-  ],
-  "id": "478044bdc8ba8320"
  }
 ]
