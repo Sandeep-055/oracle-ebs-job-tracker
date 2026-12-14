@@ -4,7 +4,7 @@
   "company": "Datavail Infotech",
   "location": "Hyderabad, Telangana",
   "posted_date": "2026-12-13",
-  "age_days": 0,
+  "age_days": 1,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -28,7 +28,7 @@
   "company": "Zensar Technologies",
   "location": "India",
   "posted_date": "2026-12-13",
-  "age_days": 0,
+  "age_days": 1,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -54,7 +54,7 @@
   "company": "Umanist Staffing LLC",
   "location": "India",
   "posted_date": "2026-12-13",
-  "age_days": 0,
+  "age_days": 1,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -74,11 +74,37 @@
   "id": "c0589d099dace052"
  },
  {
+  "title": "Oracle EBS Procurement Functional Consultant",
+  "company": "Citigroup",
+  "location": "Chennai, Tamil Nadu",
+  "posted_date": "2026-12-12",
+  "age_days": 2,
+  "experience": "Not stated in listing",
+  "exp_known": false,
+  "sources": [
+   "Adzuna"
+  ],
+  "description": "The candidate will execute a wide range of production support activities within Citi's Third-party Source to Pay technology / Supply Chain functions, both quantitative and qualitative in nature to support Citi's Procure to Pay application landscape.  Experience with Oracle ERP Applications across implementation, support and enhancement type of projects.  Production support functional query handling for complex production issues, work with cross functional teams to progress/resolve on a timely b…",
+  "skills": [
+   "production support"
+  ],
+  "match_score": 46,
+  "apply_url": "https://www.adzuna.in/details/6000795230?utm_medium=api&utm_source=4ae3bef2",
+  "apply_links": [
+   {
+    "label": "Adzuna",
+    "url": "https://www.adzuna.in/details/6000795230?utm_medium=api&utm_source=4ae3bef2",
+    "kind": 2
+   }
+  ],
+  "id": "817e16b19ca3a8a8"
+ },
+ {
   "title": "Oracle EBS Finance Techno Functional (GL, Fixed Assets, Oracle Projects)",
   "company": "dotSolved System Inc.",
   "location": "Ekkaduthangal, Chennai",
   "posted_date": "2026-12-12",
-  "age_days": 1,
+  "age_days": 2,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
@@ -100,38 +126,11 @@
   "id": "58c68c567701294c"
  },
  {
-  "title": "Oracle EBS Techno Functional Consultant",
-  "company": "Johnson Controls",
-  "location": "Bangalore, Karnataka",
-  "posted_date": "2026-12-11",
-  "age_days": 2,
-  "experience": "Not stated in listing",
-  "exp_known": false,
-  "sources": [
-   "Adzuna"
-  ],
-  "description": "Oracle EBS Techno‑Functional Consultant Johnson Controls Inc. is seeking an experienced Oracle E‑Business Suite (EBS) Techno‑Functional Consultant with strong expertise in Oracle Financials and PL/SQL . This role will primarily focus on daily operations and production support for Oracle EBS applications. The successful candidate will be responsible for resolving support tickets across Oracle EBS SCM and Financial modules , ensuring adherence to defined Service Level Agreements (SLAs). This posi…",
-  "skills": [
-   "production support",
-   "sql"
-  ],
-  "match_score": 50,
-  "apply_url": "https://www.adzuna.in/details/5998113440?utm_medium=api&utm_source=4ae3bef2",
-  "apply_links": [
-   {
-    "label": "Adzuna",
-    "url": "https://www.adzuna.in/details/5998113440?utm_medium=api&utm_source=4ae3bef2",
-    "kind": 2
-   }
-  ],
-  "id": "22177944a1c1ac08"
- },
- {
   "title": "ORACLE EBS PLANNING FUNCTIONAL CONSULTANT",
   "company": "Vrinda International",
   "location": "India",
   "posted_date": "2026-12-11",
-  "age_days": 2,
+  "age_days": 3,
   "experience": "Not stated in listing",
   "exp_known": false,
   "sources": [
