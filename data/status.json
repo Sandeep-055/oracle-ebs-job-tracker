@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-15T15:45:40.592060+05:30",
+ "generated_at": "2026-12-16T11:33:58.449903+05:30",
  "window_days": 3,
  "max_min_experience": 2.0,
- "total_jobs": 4,
+ "total_jobs": 2,
  "sources": [
   {
    "source": "Adzuna India",
    "state": "ok",
-   "count": 4,
+   "count": 2,
    "message": ""
   },
   {
@@ -48,8 +48,8 @@
   }
  ],
  "filtered_out": {
-  "senior_title": 5,
-  "not_oracle_scm": 3,
+  "not_oracle_scm": 5,
+  "senior_title": 3,
   "experience": 1
  }
 }
