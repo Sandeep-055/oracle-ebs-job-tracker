@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T11:54:33.264446+05:30",
+ "generated_at": "2026-12-17T23:29:59.028142+05:30",
  "window_days": 3,
  "max_min_experience": 2.0,
  "total_jobs": 2,
@@ -48,7 +48,7 @@
   }
  ],
  "filtered_out": {
-  "not_oracle_scm": 14,
+  "not_oracle_scm": 15,
   "experience": 1,
   "senior_title": 3
  }
