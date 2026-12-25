@@ -1,1 +1,28 @@
-[]
+[
+ {
+  "title": "Oracle EBS Techno-Functional Analyst",
+  "company": "DNV",
+  "location": "Pune, Maharashtra",
+  "posted_date": "2026-12-26",
+  "age_days": 0,
+  "experience": "Not stated in listing",
+  "exp_known": false,
+  "sources": [
+   "Adzuna"
+  ],
+  "description": "Description The Finance Applications team is part of the Core Applications unit within DNV’s Global Shared Services IT. The team focuses on establishing, maintaining, and supporting a full overview of finance applications to ensure stable end-to-end operations across the globe. With Oracle eBusiness Suite at its core, additional products to complement the key processes such as purchasing, banking, credit collection, and invoicing, are also part of the finance suite. A well-functioning and up-to…",
+  "skills": [
+   "purchasing"
+  ],
+  "match_score": 46,
+  "apply_url": "https://www.adzuna.in/details/6020968127?utm_medium=api&utm_source=4ae3bef2",
+  "apply_links": [
+   {
+    "label": "Adzuna",
+    "url": "https://www.adzuna.in/details/6020968127?utm_medium=api&utm_source=4ae3bef2",
+    "kind": 2
+   }
+  ],
+  "id": "e4a22628bb27cbee"
+ }
+]
